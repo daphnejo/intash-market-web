@@ -1,0 +1,6 @@
+{
+  "name": "INT MARKET",
+  "description": "INT MARKET — Modern, responsive multilingual e-commerce marketplace and PWA for electronics, fashion, home, and lifestyle.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
