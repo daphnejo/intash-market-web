@@ -33,6 +33,7 @@ class LogoutView(APIView):
     """POST /api/v1/auth/logout/ — blacklist the given refresh token."""
 
     permission_classes = [permissions.IsAuthenticated]
+    serializer_class = LogoutSerializer
 
     def post(self, request):
         serializer = LogoutSerializer(data=request.data)

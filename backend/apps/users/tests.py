@@ -138,6 +138,58 @@ class TestMe:
         assert user.full_name == 'Updated Name'
 
 
+class TestUserManager:
+    def test_create_user_sets_password_and_defaults(self):
+        user = User.objects.create_user(
+            phone='+998901234580', email='manager@example.com', password='Secret123!'
+        )
+        assert user.check_password('Secret123!')
+        assert user.is_staff is False
+        assert user.is_superuser is False
+
+    def test_create_user_requires_phone(self):
+        with pytest.raises(ValueError):
+            User.objects.create_user(phone='', email='x@example.com', password='Secret123!')
+
+    def test_create_user_requires_email(self):
+        with pytest.raises(ValueError):
+            User.objects.create_user(phone='+998901234581', email='', password='Secret123!')
+
+    def test_create_superuser_sets_flags(self):
+        user = User.objects.create_superuser(
+            phone='+998901234582', email='admin@example.com', password='Secret123!'
+        )
+        assert user.is_staff is True
+        assert user.is_superuser is True
+
+    def test_create_superuser_rejects_is_staff_false(self):
+        with pytest.raises(ValueError):
+            User.objects.create_superuser(
+                phone='+998901234583', email='admin2@example.com',
+                password='Secret123!', is_staff=False,
+            )
+
+    def test_create_superuser_rejects_is_superuser_false(self):
+        with pytest.raises(ValueError):
+            User.objects.create_superuser(
+                phone='+998901234584', email='admin3@example.com',
+                password='Secret123!', is_superuser=False,
+            )
+
+
+class TestUserStringMethods:
+    def test_str_and_full_name_prefer_full_name(self):
+        user = UserFactory(full_name='Ali Valiyev', phone='+998901234585')
+        assert str(user) == 'Ali Valiyev'
+        assert user.get_full_name() == 'Ali Valiyev'
+        assert user.get_short_name() == 'Ali'
+
+    def test_str_falls_back_to_phone_without_full_name(self):
+        user = UserFactory(full_name='', phone='+998901234586')
+        assert str(user) == '+998901234586'
+        assert user.get_short_name() == '+998901234586'
+
+
 class TestSeedRolesCommand:
     def test_creates_every_role_group(self):
         call_command('seed_roles')
