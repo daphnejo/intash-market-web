@@ -2,6 +2,8 @@ from django.conf import settings
 from django.contrib.auth.models import Group
 from django.db import models, transaction
 from django.utils import timezone
+
+from apps.audit.services import log_action
 from django.utils.text import slugify
 from django.utils.translation import gettext_lazy as _
 
@@ -155,6 +157,13 @@ class SellerApplication(models.Model):
         self.reviewed_at = timezone.now()
         self.resulting_seller = seller
         self.save(update_fields=['status', 'reviewed_by', 'reviewed_at', 'resulting_seller'])
+
+        log_action(
+            actor=reviewed_by,
+            action='seller_application.approve',
+            instance=self,
+            changes={'status': ['pending', 'approved']},
+        )
         return seller
 
     def reject(self, reviewed_by, reason=''):
@@ -166,3 +175,11 @@ class SellerApplication(models.Model):
         self.reviewed_at = timezone.now()
         self.rejection_reason = reason
         self.save(update_fields=['status', 'reviewed_by', 'reviewed_at', 'rejection_reason'])
+
+        log_action(
+            actor=reviewed_by,
+            action='seller_application.reject',
+            instance=self,
+            changes={'status': ['pending', 'rejected']},
+            note=reason,
+        )
