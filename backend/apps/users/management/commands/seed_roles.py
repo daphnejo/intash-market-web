@@ -22,6 +22,7 @@ ROLE_PERMISSIONS = {
     ],
     'platform_admin': [
         'users.access_seller_dashboard',
+        'users.review_seller_applications',
         'users.moderate_listings',
         'users.manage_commissions',
         'users.view_audit_log',

@@ -208,6 +208,7 @@ class TestSeedRolesCommand:
         codenames = set(admin_group.permissions.values_list('codename', flat=True))
         assert codenames == {
             'access_seller_dashboard',
+            'review_seller_applications',
             'moderate_listings',
             'manage_commissions',
             'view_audit_log',

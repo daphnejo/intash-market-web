@@ -87,6 +87,7 @@ class User(AbstractBaseUser, PermissionsMixin):
             # RBAC groups reference these by "users.<codename>" in
             # apps/users/management/commands/seed_roles.py.
             ('access_seller_dashboard', 'Can access the seller dashboard'),
+            ('review_seller_applications', 'Can approve or reject seller applications'),
             ('moderate_listings', 'Can moderate seller listings'),
             ('manage_commissions', 'Can manage commission rules'),
             ('view_audit_log', 'Can view the audit log'),
